@@ -26,9 +26,9 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <Sobre />
       <Projetos />
       <Servicos />
+      <Sobre />
       <Stack />
       <Contato />
     </>

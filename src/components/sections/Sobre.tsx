@@ -12,7 +12,7 @@ import { perfil } from "@/data/perfil";
  */
 export default function Sobre() {
   return (
-    <Section id="sobre" numero="01" rotulo="Sobre" titulo="Sobre mim">
+    <Section id="sobre" rotulo="Sobre" titulo="Sobre mim">
       <div className="grid gap-10 md:grid-cols-12 md:gap-6">
         <Reveal className="min-w-0 md:col-span-4 md:col-start-9 md:row-start-1">
           <div className="relative aspect-square w-full max-w-[280px] overflow-hidden rounded-lg border border-border bg-surface md:max-w-none lg:aspect-[4/5]">

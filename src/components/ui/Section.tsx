@@ -4,9 +4,7 @@ import Container from "@/components/ui/Container";
 interface SectionProps {
   /** Id da âncora (ex.: "sobre"). O h2 recebe o id "<id>-titulo". */
   id: string;
-  /** Número do rótulo mono, ex.: "01". */
-  numero: string;
-  /** Texto do rótulo mono, ex.: "Sobre". */
+  /** Nome curto da seção no marcador lateral (ex.: "Sobre"). */
   rotulo: string;
   titulo: string;
   /** Texto curto opcional sob o título. */
@@ -18,12 +16,12 @@ interface SectionProps {
 }
 
 /**
- * Seção da home: hairline superior, rótulo mono decorativo ("01 / Sobre")
- * e h2 que nomeia a região (aria-labelledby).
+ * Seção da home: título grande em caixa alta que sobe de dentro de uma
+ * máscara ao entrar na tela ([data-linhas], Efeitos.tsx) e h2 que nomeia a
+ * região (aria-labelledby). `rotulo` alimenta o marcador lateral.
  */
 export default function Section({
   id,
-  numero,
   rotulo,
   titulo,
   descricao,
@@ -36,29 +34,23 @@ export default function Section({
   return (
     <section
       id={id}
+      data-rotulo={rotulo}
       aria-labelledby={tituloId}
-      className={`scroll-mt-20 border-t border-border py-16 md:py-24 ${className}`}
+      className={`scroll-mt-16 py-24 md:py-32 ${className}`}
     >
-      <Container
-        className={ladoALado ? "lg:grid lg:grid-cols-12 lg:gap-12" : ""}
-      >
+      <Container className={ladoALado ? "lg:grid lg:grid-cols-12 lg:gap-12" : ""}>
         <div className={`mb-10 md:mb-14 ${ladoALado ? "lg:col-span-5 lg:mb-0" : ""}`}>
-          <p
-            aria-hidden="true"
-            className="mb-3 font-mono text-label uppercase text-muted"
-          >
-            {numero} / {rotulo}
-          </p>
           <h2
             id={tituloId}
-            className="text-h2 text-fg md:text-h2-md lg:text-h2-lg"
+            data-linhas=""
+            className="text-[clamp(2.4rem,8vw,5.5rem)] leading-[0.9] font-extrabold tracking-[-0.04em] text-fg uppercase"
           >
-            {titulo}
+            <span className="l">
+              <span>{titulo}</span>
+            </span>
           </h2>
           {descricao ? (
-            <p className="mt-4 max-w-[65ch] text-corpo text-muted md:text-corpo-lg">
-              {descricao}
-            </p>
+            <p className="mt-5 max-w-[60ch] text-corpo text-muted md:text-corpo-lg">{descricao}</p>
           ) : null}
         </div>
         {ladoALado ? <div className="min-w-0 lg:col-span-7">{children}</div> : children}

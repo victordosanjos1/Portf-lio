@@ -7,7 +7,7 @@ export default function Footer() {
   const ano = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-border py-10">
+    <footer className="border-t border-border py-10 font-mono text-pequeno">
       <Container className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
         <div className="flex flex-col gap-1">
           <p className="font-semibold text-fg md:sr-only">{perfil.nome}</p>

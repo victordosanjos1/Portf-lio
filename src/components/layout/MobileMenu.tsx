@@ -15,7 +15,7 @@ import Container from "@/components/ui/Container";
 import { hrefDaSecao, type ItemNavegacao } from "@/data/navegacao";
 
 const ID_PAINEL = "menu-mobile";
-const EASE_OUT = [0.22, 1, 0.36, 1] as const;
+const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 
 /** Partes da página que ficam inertes (fora do alcance do teclado e leitor de tela) com o menu aberto. */
 function elementosDeFundo(): HTMLElement[] {
@@ -170,7 +170,7 @@ export default function MobileMenu({ itens }: MobileMenuProps) {
                       <Link
                         href={hrefDaSecao(item.id)}
                         onClick={() => fechar(false)}
-                        className="flex min-h-12 items-center rounded-sm py-2 text-h3 font-semibold text-fg transition-colors duration-150 hover:text-accent"
+                        className="flex min-h-12 items-center rounded-sm py-2 text-h2 font-extrabold uppercase tracking-[-0.03em] text-fg transition-colors duration-150 hover:text-accent"
                       >
                         {item.rotulo}
                       </Link>
