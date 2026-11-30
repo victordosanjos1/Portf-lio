@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Bricolage_Grotesque, JetBrains_Mono } from "next/font/google";
+import Efeitos from "@/components/layout/Efeitos";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SkipLink from "@/components/layout/SkipLink";
@@ -7,15 +8,15 @@ import { perfil } from "@/data/perfil";
 import { OG_BASE, OG_IMAGEM, SITE_NOME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
+  subsets: ["latin", "latin-ext"],
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const jetbrains = JetBrains_Mono({
+  variable: "--font-jetbrains",
+  subsets: ["latin", "latin-ext"],
   display: "swap",
 });
 
@@ -45,21 +46,40 @@ export const metadata: Metadata = {
   },
 };
 
-const SCRIPT_JS_ATIVO = "document.documentElement.classList.add('js')";
+// Marca JS ativo e, se a abertura já rodou nesta visita (sessionStorage), pula ela.
+const SCRIPT_JS_ATIVO =
+  "var h=document.documentElement;h.classList.add('js');try{if(sessionStorage.getItem('abertura'))h.classList.add('sem-abertura')}catch(e){}";
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="pt-BR"
-      className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+      className={`${bricolage.variable} ${jetbrains.variable} antialiased`}
       // O script abaixo acrescenta a classe "js" antes da hidratação.
       suppressHydrationWarning
     >
       <head>
-        {/* Marca que o JS está ativo: só então o Reveal pode esconder o conteúdo (globals.css). */}
+        {/* Marca que o JS está ativo: só então Reveal, abertura e títulos animam (globals.css). */}
         <script dangerouslySetInnerHTML={{ __html: SCRIPT_JS_ATIVO }} />
       </head>
       <body className="flex min-h-screen flex-col bg-bg font-sans text-fg">
+        {/* Abertura (linhas de construção), fundo com grade e marcador lateral: decorativos. */}
+        <div aria-hidden="true" className="abertura">
+          <div className="palco">
+            <i className="h" style={{ top: "30%" }} />
+            <i className="h" style={{ top: "70%", animationDelay: "120ms" }} />
+            <i className="v" style={{ left: "30%", animationDelay: "60ms" }} />
+            <i className="v" style={{ left: "70%", animationDelay: "180ms" }} />
+            <i className="circ" />
+            <i className="d" style={{ ["--r" as string]: "-22deg", animationDelay: "350ms" }} />
+            <i className="d" style={{ ["--r" as string]: "22deg", animationDelay: "450ms" }} />
+            <p>{perfil.nome.toUpperCase()}</p>
+          </div>
+        </div>
+        <div aria-hidden="true" className="fundo">
+          <div className="grade" />
+        </div>
+        <div aria-hidden="true" className="marcador" />
         {/* Skip link é o 1º foco da página. */}
         <SkipLink />
         <Header />
@@ -69,6 +89,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
         </main>
         <Footer />
+        <Efeitos />
       </body>
     </html>
   );

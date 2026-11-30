@@ -10,16 +10,16 @@ const BASE =
 
 const VARIANTES: Record<VarianteBotao, string> = {
   primario:
-    "rounded-md bg-accent text-on-accent hover:bg-accent-hover motion-safe:active:scale-[0.98]",
+    "rounded-full bg-accent text-on-accent hover:bg-accent-hover motion-safe:active:scale-[0.97]",
   secundario:
-    "rounded-md border border-border-strong text-fg hover:border-muted hover:bg-surface motion-safe:active:scale-[0.98]",
+    "rounded-full border-[1.5px] border-border-strong text-fg hover:border-fg motion-safe:active:scale-[0.97]",
   ghost:
     "rounded-sm text-accent underline-offset-4 hover:text-accent-hover hover:underline",
 };
 
 const TAMANHOS: Record<VarianteBotao, Record<TamanhoBotao, string>> = {
-  primario: { md: "h-12 px-5 text-corpo", sm: "h-10 px-4 text-nav" },
-  secundario: { md: "h-12 px-5 text-corpo", sm: "h-10 px-4 text-nav" },
+  primario: { md: "h-14 px-7 text-corpo", sm: "h-10 px-5 text-nav" },
+  secundario: { md: "h-14 px-7 text-corpo", sm: "h-10 px-5 text-nav" },
   ghost: { md: "min-h-11 text-corpo", sm: "min-h-11 text-nav" },
 };
 

@@ -7,9 +7,9 @@ export interface ItemNavegacao {
 }
 
 export const navegacao: ItemNavegacao[] = [
-  { rotulo: "Sobre", id: "sobre" },
   { rotulo: "Projetos", id: "projetos" },
   { rotulo: "Serviços", id: "servicos" },
+  { rotulo: "Sobre", id: "sobre" },
   { rotulo: "Stack", id: "stack" },
   { rotulo: "Contato", id: "contato" },
 ];

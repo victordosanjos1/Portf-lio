@@ -7,30 +7,29 @@
  */
 @theme {
   /* Cores */
-  --color-bg: #0a0a0a;
-  --color-surface: #141414;
-  --color-border: #262626;
-  --color-border-strong: #3a3a3a;
-  --color-fg: #ededed;
-  --color-muted: #a1a1a1;
-  --color-accent: #8b6cff;
-  --color-on-accent: #0a0a0a;
-  --color-accent-hover: color-mix(in oklab, var(--color-accent) 80%, white);
-  /* Linhas da grade decorativa do Hero (branco a 4%) */
-  --color-grid-line: rgb(255 255 255 / 0.04);
+  /* Modelo G: dark azul (referência alche.studio). */
+  --color-bg: #07080d;
+  --color-surface: #11131b;
+  --color-border: #232634;
+  --color-border-strong: #3a3d4f;
+  --color-fg: #edeef3;
+  --color-muted: #9a9db0;
+  --color-accent: #4d7cff;
+  --color-on-accent: #06081a;
+  --color-accent-hover: #6b93ff;
 
   /* Layout */
   --container-site: 72rem;
 
   /* Raios */
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
+  --radius-sm: 4px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
 
   /* Tipografia (tamanho, altura de linha, tracking, peso) */
-  --text-display: clamp(2.5rem, 7vw, 4.5rem);
-  --text-display--line-height: 1.05;
-  --text-display--letter-spacing: -0.03em;
+  --text-display: clamp(3rem, 9vw, 7.5rem);
+  --text-display--line-height: 0.86;
+  --text-display--letter-spacing: -0.045em;
   --text-display--font-weight: 800;
 
   --text-h1-pagina: 2.125rem;
@@ -86,31 +85,16 @@
   --text-label--font-weight: 500;
 
   /* Movimento */
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --dur-fast: 150ms;
   --dur-base: 250ms;
   --dur-enter: 360ms;
 }
 
-/*
- * Brilho violeta de fundo, derivado do acento: muda junto se --color-accent
- * mudar. Ajuste a intensidade só aqui.
- * --color-glow: brilho forte do topo do Hero. --color-glow-soft: camada global
- * fixa do site inteiro (body::before, abaixo).
- * "static": o Tailwind sempre emite estas variáveis, pois só são usadas
- * dentro de valores arbitrários e em CSS próprio.
- * Pior caso (Hero 22% somado ao global 18%) ~ 36% de acento sobre #0a0a0a:
- * fg ~ 10:1 e muted ~ 4,7:1 (AA). Não aumente sem medir o contraste do muted.
- */
-@theme static {
-  --color-glow: color-mix(in oklab, var(--color-accent) 22%, transparent);
-  --color-glow-soft: color-mix(in oklab, var(--color-accent) 18%, transparent);
-}
-
 /* Fontes ligadas às variáveis do next/font (definidas no <html> pelo layout) */
 @theme inline {
-  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-sans: var(--font-bricolage), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 }
 
 @layer base {
@@ -129,24 +113,6 @@
     line-height: var(--text-corpo--line-height);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-  }
-
-  /*
-   * Brilho violeta global (todas as páginas): camada fixa na viewport, estática,
-   * só gradientes (sem filter: blur). Três luzes difusas alternando os lados,
-   * então o brilho acompanha a rolagem em qualquer seção. Pseudo-elemento:
-   * invisível para leitores de tela e sem eventos de ponteiro.
-   */
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background:
-      radial-gradient(ellipse 70% 55% at 10% 5%, var(--color-glow-soft), transparent 75%),
-      radial-gradient(ellipse 60% 60% at 100% 50%, var(--color-glow-soft), transparent 75%),
-      radial-gradient(ellipse 75% 55% at 25% 100%, var(--color-glow-soft), transparent 75%);
   }
 
   :focus-visible {
@@ -193,3 +159,143 @@
       transform var(--reveal-dur, var(--dur-enter)) var(--ease-out) var(--reveal-delay, 0s);
   }
 }
+
+/*
+ * ============ Modelo G (efeitos em src/components/layout/Efeitos.tsx) ============
+ * Só transform e opacity nas animações. Com prefers-reduced-motion: reduce,
+ * nada se move: abertura some, carrossel vira lista, telas ficam paradas.
+ */
+
+/* Fundo: gradiente azul + grade de quadrados com "+" nos cruzamentos. */
+.fundo {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 55% at 75% 10%, rgb(77 124 255 / 0.18), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 10% 90%, rgb(110 80 255 / 0.12), transparent 70%),
+    var(--color-bg);
+}
+.grade {
+  position: absolute;
+  inset: -80px 0 0;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cpath d='M0 -5V5M-5 0H5M80 75V85M75 80H85' stroke='%23ffffff' stroke-opacity='.28'/%3E%3C/svg%3E"),
+    linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+  background-size: 80px 80px;
+  mask-image: radial-gradient(ellipse 90% 80% at 50% 40%, #000 40%, transparent 100%);
+}
+.ladrilho {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  border: 1px solid rgb(77 124 255 / 0.35);
+  background: rgb(77 124 255 / 0.16);
+  opacity: 0;
+  transition: opacity 1.4s ease;
+}
+.ladrilho.on { opacity: 1; }
+
+/* Abertura: linhas de construção desenhando um "V". Some em 1,8 s (Efeitos.tsx). */
+.abertura {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  background: var(--color-bg);
+  transition: opacity 700ms ease;
+}
+.abertura.fora { opacity: 0; pointer-events: none; }
+html:not(.js) .abertura,
+html.sem-abertura .abertura { display: none; }
+.palco { position: relative; width: min(70vmin, 520px); aspect-ratio: 1; }
+.palco i { position: absolute; transform-origin: center; }
+.palco .h { left: -30%; right: -30%; height: 1px; background: rgb(255 255 255 / 0.6); transform: scaleX(0); }
+.palco .v { top: -30%; bottom: -30%; width: 1px; background: rgb(255 255 255 / 0.6); transform: scaleY(0); }
+.palco .d { left: 50%; top: -20%; bottom: -20%; width: 1.5px; background: #fff; transform: rotate(var(--r)) scaleY(0); }
+.palco .circ { inset: 8%; border: 1px dashed rgb(255 255 255 / 0.35); border-radius: 50%; transform: scale(0.6); opacity: 0; }
+.palco p { position: absolute; left: 0; right: 0; bottom: -18%; margin: 0; text-align: center; font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.3em; opacity: 0; transform: translateY(8px); }
+@media (prefers-reduced-motion: no-preference) {
+  .abertura .h { animation: linha-x 900ms var(--ease-out) forwards; }
+  .abertura .v { animation: linha-y 900ms var(--ease-out) forwards; }
+  .abertura .d { animation: diagonal 1000ms var(--ease-out) forwards; }
+  .abertura .circ { animation: aparece 1000ms var(--ease-out) 300ms forwards; }
+  .abertura p { animation: aparece 600ms var(--ease-out) 900ms forwards; }
+}
+@media (prefers-reduced-motion: reduce) { .abertura { display: none; } }
+@keyframes linha-x { to { transform: scaleX(1); } }
+@keyframes linha-y { to { transform: scaleY(1); } }
+@keyframes diagonal { to { transform: rotate(var(--r)) scaleY(1); } }
+@keyframes aparece { to { transform: none; opacity: 1; } }
+
+/* Marcador lateral: um risco por seção; o da seção atual cresce e mostra o nome. */
+.marcador { position: fixed; top: 50%; left: 0; z-index: 40; display: none; gap: 9px; transform: translateY(-50%); }
+@media (min-width: 1024px) { .marcador { display: grid; } }
+.marcador i { display: block; width: 8px; height: 1px; background: rgb(255 255 255 / 0.35); transform-origin: left; transition: transform 300ms var(--ease-out), background-color 300ms; }
+.marcador i.on { background: #fff; transform: scaleX(2.2); }
+.marcador span { position: absolute; top: 0; left: 26px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; transform: translateY(var(--y, 0)); transition: transform 300ms var(--ease-out); }
+
+/* Títulos que sobem linha a linha de dentro de uma máscara ([data-linhas] > .l > span). */
+[data-linhas] .l { display: block; overflow: hidden; padding-bottom: 0.06em; }
+[data-linhas] .l > span { display: block; }
+@media (prefers-reduced-motion: no-preference) {
+  html.js [data-linhas] .l > span { transform: translateY(105%); transition: transform 900ms var(--ease-out); }
+  html.js [data-linhas] .l:nth-child(2) > span { transition-delay: 80ms; }
+  html.js [data-linhas].visivel .l > span { transform: none; }
+}
+
+/* Card de código do Hero: linhas acendem uma a uma. */
+.linha-codigo { display: block; }
+@media (prefers-reduced-motion: no-preference) {
+  html.js .linha-codigo { opacity: 0; transform: translateX(-6px); transition: opacity 260ms ease, transform 260ms var(--ease-out); }
+  html.js .linha-codigo.on { opacity: 1; transform: none; }
+  .caret { animation: pisca 1s steps(1) infinite; }
+}
+@keyframes pisca { 50% { opacity: 0; } }
+
+/* Telas em movimento: prints reais em sequência, zoom lento e fade. */
+.tela img { opacity: 0; transition: opacity 900ms ease; }
+.tela img.ativa { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .tela img.ativa { animation: pan 5s linear forwards; }
+}
+@keyframes pan { from { transform: scale(1.02); } to { transform: scale(1.12) translate(-3%, -2%); } }
+
+/* Carrossel 3D de projetos (ProjetosGiro.tsx). */
+.cilindro { --w: min(78vw, 720px); position: relative; width: var(--w); aspect-ratio: 16 / 10; transform-style: preserve-3d; }
+@media (min-width: 768px) { .cilindro { --w: min(62vw, 720px); } }
+.face { position: absolute; inset: 0; backface-visibility: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  .giro { height: auto !important; }
+  .giro .fixo { position: static; height: auto; }
+  .cilindro { transform: none !important; width: 100%; aspect-ratio: auto; display: grid; gap: 16px; }
+  .face { position: relative; transform: none !important; opacity: 1 !important; aspect-ratio: 16 / 10; }
+}
+
+/* Serviços empilhando (o card de baixo encolhe: Efeitos.tsx). */
+.pilha > * { position: sticky; transform-origin: center top; }
+
+/* Visualizador do projeto (dialog nativo). */
+dialog.visor::backdrop { background: rgb(4 5 10 / 0.78); backdrop-filter: blur(6px); }
+@media (prefers-reduced-motion: no-preference) {
+  dialog.visor[open] { animation: abrir-visor 320ms var(--ease-out); }
+  dialog.visor[open]::backdrop { animation: fade-in 320ms ease; }
+}
+@keyframes abrir-visor { from { opacity: 0; transform: scale(0.96) translateY(12px); } }
+@keyframes fade-in { from { opacity: 0; } }
+
+/* Cursor de ponto (só ponteiro fino, sem movimento reduzido: classe .com-ponto). */
+html.com-ponto,
+html.com-ponto a,
+html.com-ponto button { cursor: none; }
+.ponto { position: fixed; top: 0; left: 0; z-index: 300; width: 10px; height: 10px; margin: -5px 0 0 -5px; pointer-events: none; mix-blend-mode: difference; }
+.ponto::before { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #fff; transition: transform 250ms var(--ease-out); }
+html[data-sobre-link] .ponto::before { transform: scale(3.2); }
+/* O dialog aberto fica na camada de cima (acima do ponto): volta o cursor do sistema. */
+html.com-ponto dialog[open] { cursor: auto; }
+html.com-ponto dialog[open] :is(a, button) { cursor: pointer; }
+html:has(dialog[open]) .ponto { opacity: 0; }

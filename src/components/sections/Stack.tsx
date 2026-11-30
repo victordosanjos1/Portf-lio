@@ -12,7 +12,7 @@ const STAGGER = 0.05;
  */
 export default function Stack() {
   return (
-    <Section id="stack" numero="04" rotulo="Stack" titulo="Stack e habilidades">
+    <Section id="stack" rotulo="Stack" titulo="Stack e habilidades">
       <ul className="grid gap-10 lg:grid-cols-3 lg:gap-0 lg:divide-x lg:divide-border">
         {stack.map((grupo, indice) => {
           const tituloId = `stack-${indice}-titulo`;

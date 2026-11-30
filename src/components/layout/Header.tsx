@@ -14,17 +14,13 @@ import { perfil } from "@/data/perfil";
  */
 export default function Header() {
   return (
-    <header className="fixed inset-x-0 top-0 z-50 h-16 border-b border-border bg-bg/80 backdrop-blur-md">
+    <header className="fixed inset-x-0 top-0 z-50 h-16 bg-bg/60 backdrop-blur-md">
       <Container className="flex h-full items-center justify-between gap-4">
         <Link
           href={hrefDaSecao("inicio")}
-          className="inline-flex min-h-11 min-w-0 items-center gap-1.5 rounded-sm font-semibold text-fg"
+          className="inline-flex min-h-11 min-w-0 items-center rounded-sm text-xl font-extrabold tracking-[-0.02em] text-fg"
         >
-          <span className="truncate">{perfil.nome}</span>
-          <span
-            aria-hidden="true"
-            className="size-1.5 shrink-0 rounded-full bg-accent"
-          />
+          <span className="truncate">V<span className="text-accent">.</span>Anjos<span className="sr-only"> · {perfil.nome}</span></span>
         </Link>
 
         <nav aria-label="Principal" className="hidden md:block">
@@ -33,14 +29,14 @@ export default function Header() {
               <li key={item.id}>
                 <Link
                   href={hrefDaSecao(item.id)}
-                  className="inline-flex min-h-11 items-center rounded-sm px-2 text-nav font-medium text-muted transition-colors duration-150 hover:text-fg lg:px-3"
+                  className="inline-flex min-h-11 items-center rounded-sm px-2 font-mono text-pequeno text-fg/80 transition-colors duration-150 hover:text-fg lg:px-3"
                 >
                   {item.rotulo}
                 </Link>
               </li>
             ))}
             <li className="ml-1 lg:ml-2">
-              <Button href={hrefDaSecao("contato")} tamanho="sm">
+              <Button href={hrefDaSecao("contato")} tamanho="sm" variante="secundario" className="font-mono font-medium">
                 Fale comigo
               </Button>
             </li>

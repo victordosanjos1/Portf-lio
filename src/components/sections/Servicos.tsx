@@ -1,55 +1,52 @@
-import { AppWindow, Building2, LayoutTemplate, type LucideIcon } from "lucide-react";
 import Button from "@/components/ui/Button";
-import Reveal from "@/components/ui/Reveal";
 import Section from "@/components/ui/Section";
-import { servicos, type IconeServico } from "@/data/servicos";
+import { servicos } from "@/data/servicos";
 import { mensagemOrcamento, whatsappUrl } from "@/lib/links";
 
-/** Nome do ícone em src/data/servicos.ts -> componente do lucide-react (imports nomeados). */
-const ICONES: Record<IconeServico, LucideIcon> = {
-  LayoutTemplate,
-  Building2,
-  AppWindow,
-};
+/** Distância do topo em que cada card gruda (px); cada um desce um pouco para formar a pilha. */
+const TOPO_PILHA = 110;
+const DEGRAU_PILHA = 20;
 
-/** Stagger da entrada dos cards (design: 50 ms por item, máx. 3). */
-const STAGGER = 0.05;
+/** Fundo de cada card da pilha; o último é o destaque azul. */
+const FUNDOS = ["bg-surface/90 border border-border", "bg-[#181b26]/95 border border-border", "bg-accent text-on-accent"];
 
 /**
- * Seção Serviços (#servicos): 3 cards. "Solicitar orçamento" abre o WhatsApp
- * com mensagem citando o serviço; enquanto o número for placeholder, o link
- * cai em /#contato (ver whatsappUrl).
+ * Seção Serviços (#servicos): cards que grudam no topo e se empilham ao
+ * rolar; o de baixo encolhe quando o próximo sobe (Efeitos.tsx, [data-pilha]).
+ * "Pedir orçamento" abre o WhatsApp com a mensagem citando o serviço.
  */
 export default function Servicos() {
   return (
-    <Section id="servicos" numero="03" rotulo="Serviços" titulo="Serviços">
-      <ul className="grid gap-6 lg:grid-cols-3">
+    <Section id="servicos" rotulo="Serviços" titulo="O que eu faço">
+      <ul data-pilha="" className="pilha grid gap-6">
         {servicos.map((servico, indice) => {
-          const Icone = ICONES[servico.icone];
+          const destaque = indice === servicos.length - 1;
           return (
-            <Reveal key={servico.id} as="li" delay={indice * STAGGER} className="min-w-0">
-              <article className="flex h-full flex-col rounded-lg border border-border bg-surface p-5 transition-[transform,border-color] duration-200 ease-out hover:border-border-strong motion-safe:hover:-translate-y-0.5 md:p-6">
-                <div className="flex items-start justify-between gap-4">
-                  <Icone aria-hidden="true" size={24} strokeWidth={1.75} className="text-muted" />
-                  <span aria-hidden="true" className="font-mono text-label text-muted">
-                    {String(indice + 1).padStart(2, "0")}
-                  </span>
-                </div>
-                <h3 className="mt-6 text-h3 text-fg lg:text-h3-lg">{servico.titulo}</h3>
-                <p className="mt-2 mb-6 text-corpo text-muted">{servico.descricao}</p>
-
-                <div className="mt-auto border-t border-border pt-5">
+            <li
+              key={servico.id}
+              style={{ top: TOPO_PILHA + indice * DEGRAU_PILHA }}
+              className={`min-h-[44vh] rounded-lg backdrop-blur-sm ${FUNDOS[indice % FUNDOS.length]}`}
+            >
+              <article className="grid gap-5 p-7 md:p-14">
+                <span className={`font-mono text-label ${destaque ? "text-on-accent/75" : "text-muted"}`}>
+                  {String(indice + 1).padStart(2, "0")} / {servico.titulo}
+                </span>
+                <h3 className="text-[clamp(2rem,6vw,4.5rem)] leading-[0.9] font-extrabold tracking-[-0.04em] uppercase">
+                  {servico.titulo}
+                </h3>
+                <p className={`max-w-[40ch] text-lead ${destaque ? "" : "text-muted"}`}>{servico.descricao}</p>
+                <div>
                   <Button
                     href={whatsappUrl(mensagemOrcamento(servico.titulo))}
                     variante="secundario"
-                    className="w-full"
+                    className={destaque ? "border-on-accent text-on-accent hover:border-on-accent" : ""}
                   >
-                    Solicitar orçamento
+                    Pedir orçamento
                     <span className="sr-only"> de {servico.titulo}</span>
                   </Button>
                 </div>
               </article>
-            </Reveal>
+            </li>
           );
         })}
       </ul>
